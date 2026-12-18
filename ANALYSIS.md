@@ -2,9 +2,47 @@
 
 A response to [the debate in this repository](README.txt) · 18 December 2026
 
-**The strongest case against mathematical novelty comes from grammar compression.** In the string model used by Bieniawski, the assembly index is exactly the minimum number of binary concatenations in a straight-line program. [Rytter (2003), pp. 212–214](https://ii.uni.wroc.pl/~aje/WordEq2015/papers/Rytter.pdf) already gives this optimization problem up to the cost of introducing individual letters. This is a much stronger priority argument than a scatterplot showing that two compressors correlate.
+## Cilibrasi and Zenil’s central criticism
 
-**“AIT already covered it fully” goes too far.** Algorithmic information theory explains what one can conclude from a short construction, why a computable index can miss simple generating laws, and why representation costs matter. It does not by itself predict which molecular structures will be abundant in a particular environment or what a mass spectrometer will detect. The experimental proposal deserves a separate test. The evidence reviewed here does not establish a universal measure of causal history or selection.
+The [README](README.txt) gives Rudi Cilibrasi and Hector Zenil’s starting position.
+
+> Assembly Theory does not usefully extend AIT so much as misunderstand it. We think AIT already covered it in fully.
+
+**My assessment.** The criticism is strongest when aimed at the inference from a minimum construction to a new kind of information about the past. Algorithmic information theory (AIT) already lets us specify a construction language, describe an object relative to the resources available, and distinguish a description of an outcome from evidence about its cause. I find no new principle of algorithmic information in the three papers. Establishing that a particular construction cost predicts something useful about chemistry would be a separate scientific contribution.
+
+The following is my reconstruction of that argument. Only the opening quotation comes from the README.
+
+### What would the misunderstanding be?
+
+**1. Treating the universal machine as a piece of laboratory equipment.** [Kempes et al., §3.1, pp. 9–10](https://arxiv.org/pdf/2406.12176v3#page=10) consider a polymer encoding the first 100 digits of $e$. They argue that its short generating program offers little help to prebiotic chemistry, which would also have to produce a machine capable of executing the program and controlling synthesis.
+
+Their example makes a good point about chemistry. A compact formula gives no particular reason for those monomers to line up in that order. The AIT question is how much information suffices to specify the sequence to a fixed interpreter. The interpreter belongs to the description method. Its definition places no computer in the reaction vessel. Charging for the actual apparatus makes sense when studying a proposed synthesis route. Requiring the vessel to build a universal computer before AIT can say anything about the sequence confuses two different questions.
+
+**2. Assuming that AIT cannot take physical constraints into account.** Let $M$ specify the available parts, permitted joins, attachment rules and observation convention. Let $p$ be a self-delimiting recipe that a fixed algorithm can execute given $M$ to recover the encoded object $x$. Using prefix complexity throughout, [conditional Kolmogorov complexity](https://arxiv.org/abs/1504.04955) immediately gives
+
+$$K(x\mid M) \le |p|+O(1), \qquad K(x) \le K(M)+|p|+O(1).$$
+
+The first inequality treats the model as shared knowledge. The second charges for describing it. One can likewise specify costs in joins, time or material and optimize over legal recipes. The resulting optimum depends on those choices. It need not equal either bit complexity above. In particular, the shortest list of joins may require many bits to specify its operands. [The encoding argument](THEORY.md#a-compact-code-for-a-binary-construction) shows where those bits go.
+
+This point reaches beyond strings. A graph assembly model with computable rules can also be supplied to a decoder. The hard scientific question is whether those rules and costs describe the chemistry well. The ability to encode a model alone establishes neither its empirical accuracy nor its historical priority.
+
+**3. Inferring the probability of a history from the length of a recipe.** Take a toy assembly space in which a seed letter grows by appending either 0 or 1. Every length-$n$ word costs $n-1$ joins. Under fair independent appends, the probability of the all-zero word given a zero seed is $2^{-(n-1)}$. With a 0.99 chance of appending zero it is $0.99^{n-1}$. The legal operations, target and minimum cost are unchanged. Even choosing the physically correct set of possible operations leaves their relative probabilities unspecified. A bound on formation probability needs assumptions about the process that chooses among them.
+
+### Does copy number escape the criticism?
+
+Consider the [first maximum-index binary word](THEORY.md#two-failures-of-a-literal-identification-with-k) $w_n$ of each length $n$ in lexicographic order. Its index grows on the order of $n/\log n$, yet one fixed program finds it given $n$ by exhaustive search. Take an inventory $E_n$ of exactly $n$ copies of that word. The same program can print the inventory by repeating its result. For $n\ge2$,
+
+$$K(E_n) \le K(n)+O(1)=O(\log n), \qquad A(E_n)=(1-1/n)\exp(a(w_n)).$$
+
+Thus **even the copy-weighted Assembly score can grow enormously while the whole inventory has a short algorithmic description**. This is a mathematical example, with no suggestion that exhaustive search is a plausible chemical pathway. It pinpoints what a defender of AT can still argue. A physically restricted cost may be informative precisely because a short general program can be impractical. Demonstrating that advantage requires evidence connecting the cost to the physical process.
+
+### How much was already covered?
+
+The distinction between a description, the resources to execute it and the history that produced an observation is already available in [AIT and related work](THEORY.md#related-ideas-answer-different-questions). For string assembly there is stronger evidence of prior art. [Rytter (2003), pp. 212–214](https://ii.uni.wroc.pl/~aje/WordEq2015/papers/Rytter.pdf) gives the same optimization problem up to the cost of introducing individual letters. Neither argument depends on proving equality with LZW or Shannon entropy.
+
+I would reserve judgment on the word **fully** if it includes every proposed experiment. The AIT arguments above do not derive the exponential weighting by assembly index, a mass-spectrometer calibration or a biological threshold. Those are additional proposals whose value depends on the [empirical tests below](#an-experiment-that-could-change-the-verdict).
+
+## Findings at a glance
 
 | Question | Verdict | Decisive evidence |
 |---|---|---|

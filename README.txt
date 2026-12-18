@@ -13,3 +13,11 @@ https://royalsocietypublishing.org/rsos/article/13/5/260082/481944/Assembly-theo
 Please analyze these papers and also the AIT literature including the Zenil papers critical of Assembly Theory.
 After you have understood what's going on please help us to understand what's really happening here.
 
+Analysis and results
+
+Start with the central criticism and the assessment of where it holds.
+https://github.com/rudi-cilibrasi/assembly-theory-naive/blob/master/ANALYSIS.md#cilibrasi-and-zenils-central-criticism
+
+ANALYSIS.md   The AIT argument, the three papers and the experimental evidence
+THEORY.md     Mathematical proofs and prior work
+CHECKS.md     Reproducible comparison with the published ten-bit data
