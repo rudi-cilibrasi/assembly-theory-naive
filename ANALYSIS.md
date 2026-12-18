@@ -1,6 +1,6 @@
 # What does Assembly Theory add?
 
-A response to [the debate in this repository](README.txt) · 18 December 2026
+A response to [the debate in this repository](README.md) · 18 December 2026
 
 ## Rudi Cilibrasi’s central criticism — Occam’s razor and the cost of renaming
 
@@ -47,7 +47,7 @@ This is where I would apply the razor. Use the established name wherever the tra
 
 ## The related AIT criticism
 
-The [README](README.txt) gives Rudi Cilibrasi and Hector Zenil’s starting position.
+The [original README](https://github.com/rudi-cilibrasi/assembly-theory-naive/blob/5fb37511995556b5e136b9e6332cb9ee59680020/README.txt) gives Rudi Cilibrasi and Hector Zenil’s starting position.
 
 > Assembly Theory does not usefully extend AIT so much as misunderstand it. We think AIT already covered it in fully.
 
