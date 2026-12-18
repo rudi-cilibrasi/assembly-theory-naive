@@ -15,8 +15,13 @@ After you have understood what's going on please help us to understand what's re
 
 Analysis and results
 
-Start with the central criticism and the assessment of where it holds.
-https://github.com/rudi-cilibrasi/assembly-theory-naive/blob/master/ANALYSIS.md#cilibrasi-and-zenils-central-criticism
+Rudi Cilibrasi's central criticism is that giving familiar ideas new names
+obscures prior work and needlessly multiplies terms. Applying Occam's razor,
+what remains of Assembly Theory once we translate it back into the established
+vocabulary of grammar compression, algorithms and statistics?
+
+The analysis starts with this question and a side-by-side translation.
+https://github.com/rudi-cilibrasi/assembly-theory-naive/blob/master/ANALYSIS.md
 
 ANALYSIS.md   The AIT argument, the three papers and the experimental evidence
 THEORY.md     Mathematical proofs and prior work

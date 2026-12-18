@@ -2,7 +2,50 @@
 
 A response to [the debate in this repository](README.txt) · 18 December 2026
 
-## Cilibrasi and Zenil’s central criticism
+## Rudi Cilibrasi’s central criticism — Occam’s razor and the cost of renaming
+
+> it's obfuscating to make new words for old ideas
+
+Cilibrasi's objection is that Assembly Theory has little theoretical interest to the extent that it gives familiar concepts new names. He invokes Occam's razor as a principle of economy in scientific vocabulary. When the established terms already express the same ideas, adding a second vocabulary makes readers do extra work to recognize old results, find prior art and identify the actual new claims.
+
+**My verdict.** This objection holds for the central construction in the string papers. A reader told to find the smallest binary straight-line program can go directly to decades of work on grammar compression. A reader told to find the assembly index first has to discover that they have been given the same problem. That obscures the intellectual lineage even if the terminology was chosen in good faith. The comparison with the Lempel–Ziv–Welch (LZW) algorithm is beside the point here. A familiar optimization problem can have many heuristics that miss its optimum.
+
+### Translate the theory back into familiar language
+
+Assume free letters, ordered binary concatenation, unlimited reuse and one unit of cost per join. The following translations preserve the problem and its answers under those assumptions.
+
+| Assembly vocabulary | Established description |
+|---|---|
+| Basic objects | Terminal symbols |
+| Assembly step | One binary concatenation assignment |
+| Assembly plan for one target | A straight-line program producing one word |
+| Reuse of a subassembly | Multiple references to the same intermediate result |
+| Assembly index | Minimum number of binary assignments in such a program |
+| Assembly depth of a plan | Longest dependency path, counting binary operations |
+| Minimum assembly index over words of length $n$ | Shortest addition-chain length for $n$ |
+| Copy number of a type in a sample | Observed multiplicity of that type |
+
+The [first six translations](THEORY.md#exact-equivalence-and-historical-priority) follow by reading a construction as a program. The [addition-chain statement](#reading-the-three-proposed-papers) takes a short proof. Multiplicity is already standard language for a multiset.
+
+For example, consider the statement that the assembly index of `abababab` is three. In the older vocabulary, a smallest binary straight-line program for that word has three assignments.
+
+```text
+X = a + b
+Y = X + X
+Z = Y + Y
+```
+
+The same doubling bound proves minimality in either vocabulary. Two assignments reach at most four letters. Changing the nouns changes no permissible construction, numerical answer or proof. [Rytter (2003), §1](https://ii.uni.wroc.pl/~aje/WordEq2015/papers/Rytter.pdf) supplies the older formulation with an explicit charge for terminal rules. [Bieniawski (2026), §2A](https://arxiv.org/html/2608.19228v1) explicitly acknowledges the correspondence. That acknowledgment helps readers recover the prior art. It also makes it especially clear why the string index itself cannot carry a claim of theoretical novelty.
+
+### What remains after removing the new names?
+
+* **An old problem can still yield a new result.** A new bound on the largest minimum grammar size at a given length, or a better way to search tied Re-Pair choices, would be a contribution to that existing problem. Its interest depends on the proof or performance gain.
+* **A specific weighting remains.** In ordinary terms, subtract one from each observed frequency count, multiply by the exponential of the type's minimum construction cost, sum, and divide by the total sample size. The translation exposes a substantive question. What mechanism predicts this weighting and what observation would favor it over simpler choices? Calling the result “Assembly” does nothing to answer that question.
+* **A physical hypothesis remains.** Chemical attachment rules, how to measure a structural score from spectra, and whether the score predicts biological origin require domain knowledge. A specialized term can help if it makes those extra constraints explicit. Evidence for an assay would support that application without establishing a new general theory of information.
+
+This is where I would apply the razor. Use the established name wherever the translation is exact. Where it fails, spell out the added assumption and show what it explains or predicts. For the string index, the older vocabulary preserves the entire optimization problem and makes the connection to prior work easier to see.
+
+## The related AIT criticism
 
 The [README](README.txt) gives Rudi Cilibrasi and Hector Zenil’s starting position.
 
@@ -10,7 +53,7 @@ The [README](README.txt) gives Rudi Cilibrasi and Hector Zenil’s starting posi
 
 **My assessment.** The criticism is strongest when aimed at the inference from a minimum construction to a new kind of information about the past. Algorithmic information theory (AIT) already lets us specify a construction language, describe an object relative to the resources available, and distinguish a description of an outcome from evidence about its cause. I find no new principle of algorithmic information in the three papers. Establishing that a particular construction cost predicts something useful about chemistry would be a separate scientific contribution.
 
-The following is my reconstruction of that argument. Only the opening quotation comes from the README.
+The next three points are my analysis of the AIT issue. The opening objection about terminology was Cilibrasi's clarification in discussion.
 
 ### What would the misunderstanding be?
 
