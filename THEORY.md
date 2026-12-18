@@ -109,3 +109,50 @@ where $\tau$ is the minimum vertex cover size.
 **Inside segments.** The $2v$ ordered pairs are forced. The only possible shared pieces of length at least three are vertex triples `0x0`. Every other such piece contains both endpoints of a unique edge. If triples are built for a set $T$ of vertices they cost $|T|$ joins. Each covered edge then needs one final join with an available pair. An uncovered edge needs at least two private joins since two pairs cannot span five letters, and two suffice using two pairs and a letter. Minimize $|T|+$ the number of uncovered edges. This is exactly $\tau(G)$ because adding one endpoint per uncovered edge completes a cover, and a minimum cover attains the bound.
 
 The word and threshold have polynomial size. This proves NP-completeness for the growing-alphabet decision problem with **all** concatenations available. It does not prove the same result for a fixed binary alphabet, unary addition chains or molecular graphs. It also does not prove exponential runtime or an unconditional separation from P. None of those stronger conclusions is needed for the priority argument.
+
+## Hardness with individually maximal targets
+
+[Łukaszyk and Masierak (2026), §4](https://doi.org/10.3390/math14162950) ask whether collective optimization remains hard when each target has maximum or near-maximum assembly index. Here is a direct answer for **explicit strings over a growing alphabet**. The argument below is our derivation, with no claim of priority. We use [C, M and S as defined in the joint review](JOINT.md#three-questions-about-shared-work).
+
+**Claim.** Even on equal-length targets with no letter repeated inside any target, all three size decision problems are NP-complete. Length three suffices. One may also make all the targets arbitrarily long by polynomial padding.
+
+Each target of length $L$ requires exactly $L-1$ joins, the maximum possible. In its expanded parse tree, reusing even one internal node would repeat letters. Thus every parse is individually shortest. In a smallest joint program duplicates can be merged, so C = M = S on this family. A list of joins is a polynomial certificate.
+
+### Reduction from Vertex Cover
+
+Take a simple graph $G$ with $e>0$ edges. Assign two distinct letters $x_v,y_v$ to every vertex and another letter $z_f$ to each edge, all fresh. Orient each edge $f=(u,v)$ arbitrarily. Include the three consecutive length-three windows of $x_u y_u z_f x_v y_v$ as targets.
+
+$$x_u y_u z_f,\qquad y_u z_f x_v,\qquad z_f x_v y_v.$$
+
+Each target costs one private final join and requires one of its two adjacent pairs. Interpret the possible pairs as vertices of a new graph $H$. Each target demands that at least one endpoint of the corresponding edge be built. The three demands for $f$ form a path
+
+$$ (x_u y_u) \;-\; (y_u z_f) \;-\; (z_f x_v) \;-\; (x_v y_v). $$
+
+Only the endpoints recur across different paths. Thus $H$ is $G$ with two new vertices inserted on every edge. Building a minimum set of pairs is precisely Vertex Cover on $H$.
+
+For a fixed selection $U$ of original vertices, each path needs one internal vertex if either endpoint was chosen, and both otherwise. If $q$ original edges are missed by $U$, the completed cover costs $|U|+e+q$. Adding an endpoint per missed edge gives a cover of $G$, while a minimum cover of $G$ misses none. Hence $\tau(H)=e+\tau(G)$ and
+
+$$ C=M=S=3e+\tau(H)=4e+\tau(G). $$
+
+The threshold for an input cover bound $k$ is $4e+k$. This proves hardness entirely through choices of shared work, even though each individual optimum is known in advance.
+
+For any polynomially bounded $L\ge 3$, append $L-3$ globally private letters to each target. Only pairs from the original triple can be shared, and at most one of the two overlapping pairs can occur in any one parse. There is an optimum using one such pair per target. If a parse uses neither, all its steps are private and replacing it by a left-associated parse can only maintain or lower the cost. Thus
+
+$$ C=M=S=3e(L-2)+e+\tau(G). $$
+
+[The small-instance check](checks/reduction.py) independently enumerates parses for 63 nonempty labelled graphs on four vertices at lengths 3, 4 and 5.
+
+**Scope.** This establishes the hardness conclusion discussed before Conjecture 4 in the growing-alphabet model. It does not construct the particular transformation from unary instances preserving joint savings proposed in that conjecture. It says nothing about hardness at a fixed alphabet size. Here each word achieves the maximum by having no internal repeats, so computing the individual optimum is easy.
+
+### General explicit strings
+
+The August paper’s Theorem 3 distinguishes lengths written in binary (the [addition-sequence problem](https://doi.org/10.1137/0210047)) from explicitly written strings. Expanding a binary integer $N$ to $N$ letters can take exponential space. For explicit inputs the paper’s trick of adjoining a fresh target of cost one works with the [matching single-output hardness proof above](#a-direct-check-for-unrestricted-joins-and-a-growing-alphabet). The length-three reduction also gives a direct proof of hardness for all three problems without any single-output hardness premise.
+
+For unrestricted explicit inputs Theorem 2 places M and S decision in $\Sigma_2^p$. **A tighter upper bound follows by comparing two small integers.** Let $B=\sum_i (|w_i|-1)$ and let $K$ be the joint budget. Define
+
+* $a$ as the minimum sum of individual plan sizes with no joint constraints.
+* $b$ as the minimum sum of individual plan sizes over lists of plans whose merged union has size at most $K$, imposing value uniqueness for S only. Use $B+1$ when infeasible.
+
+For every threshold from zero through $B$, each of the two questions “is the minimum at most this threshold?” lies in NP. Guess one plan per target and verify its dependency graph and output. Merge identical histories bottom up, check the budget and any uniqueness constraint, and sum the individual sizes before merging. It suffices to guess at most $B$ joins in total. All individual optima fit this bound, so ignoring larger sums cannot change the comparison. This certificate also avoids a small ambiguity in the article’s proof. When a target occurs at several vertices, designating one need not cover all sinks. Taking precisely the union of the designated plans removes any extras.
+
+The answer to the original decision problem is yes exactly when $a=b$. Each individual cost is at least its own optimum, so equality of the sums forces equality term by term. Binary search uses $O(\log(B+1))$ NP queries, placing both problems in $\mathrm{P}^{\mathrm{NP}[O(\log n)]}$ (usually called $\Theta_2^p$) for explicit input size $n$. This upper bound leaves membership in NP for general M and S open.

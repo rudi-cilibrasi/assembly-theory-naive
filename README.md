@@ -6,7 +6,7 @@ Rudi Cilibrasi and Hector Zenil, both researchers in algorithmic information the
 
 The clearest finding concerns strings. Under the rules below, **the assembly index is exactly the minimum number of binary concatenations in a straight-line program**. The same optimization problem appears in [Rytter (2003), §1](https://ii.uni.wroc.pl/~aje/WordEq2015/papers/Rytter.pdf), up to the cost of introducing individual letters. [Bieniawski (2026), §2A](https://arxiv.org/html/2608.19228v1) explicitly recognizes the equivalence.
 
-[Read the full argument](ANALYSIS.md) · [Check the proofs](THEORY.md) · [Reproduce the experiments](CHECKS.md#reproduce)
+[Read the full argument](ANALYSIS.md) · [Joint assembly and chemistry](JOINT.md) · [Check the proofs](THEORY.md) · [Reproduce the ten-bit test](CHECKS.md#reproduce)
 
 ## One construction, two vocabularies
 
@@ -34,6 +34,12 @@ That equivalence is stronger than a correlation between two compressors. It also
 | Are the critics right about Shannon entropy and LZW? | [Small counterexamples](ANALYSIS.md#a-two-minute-test-for-the-group) rule out interchangeability on individual words. A [normalized index does converge to the entropy rate](THEORY.md#when-the-shannon-claim-works) under stated source assumptions. |
 | Does finding many copies of a complex object establish selection? | The same inventory can arise through different histories. The proposed weighting of complexity and abundance needs [a test against alternative mechanisms](ANALYSIS.md#an-experiment-that-could-change-the-verdict). |
 
+## When the cheaper drawing loses
+
+Fusaric acid takes nine joins in one drawing and ten in another. Together with coumarin, the **ten-join drawing wins**. It allows more fragment reuse and brings the joint cost down from 13 to 12. Which drawing a program chooses can therefore change what it reports about molecular similarity.
+
+The [review of two further papers](JOINT.md) examines this example, the authors’ December corrections and the distinction between possible constructions and observed chemical processes. Our [independent checks](checks/README.md) reproduce the key molecular examples and match all 32,640 eight-bit pairs in the authors’ workbook. A [short reduction](THEORY.md#hardness-with-individually-maximal-targets) shows why finding shared work can be hard even when every individual cost is obvious.
+
 ## A result you can check by hand
 
 An independent solver matched **all 1,024 unrestricted assembly indices** in the [authors’ Figure 10 workbook](https://github.com/szluk/AssemblyTheory/blob/f25450887f793090c4b4f89bd2e98bceb80f6135/Figure10.xls). Two discrepancies remain.
@@ -45,10 +51,12 @@ These differences concern the reported comparisons. The equivalence above follow
 
 ## Papers at the center of the debate
 
-The broader claim comes from Sharma, Cronin and colleagues’ [Assembly theory explains and quantifies selection and evolution](https://doi.org/10.1038/s41586-023-06600-9) (2023). Wawrzyniec Bieniawski suggested these three papers for review.
+The broader claim comes from Sharma, Cronin and colleagues’ [Assembly theory explains and quantifies selection and evolution](https://doi.org/10.1038/s41586-023-06600-9) (2023). Wawrzyniec Bieniawski suggested the following papers for review.
 
 1. Bieniawski, [Assembly Theory and the Smallest Grammar Problem](https://arxiv.org/html/2608.19228v1) (2026). How closely do practical compression algorithms approach the optimum?
 2. Kempes et al., [Assembly Theory and its Relationship with Computational Complexity](https://arxiv.org/abs/2406.12176) (2024 preprint). What can a short program tell us about physical construction?
 3. Bieniawski et al., [Assembly theory: formalizing assembly spaces, discovering patterns and bounds](https://doi.org/10.1098/rsos.260082) (2026). Which strings are easiest and hardest to assemble?
+4. Łukaszyk and Masierak, [Assembly Theory: Optimal Joint Assembly Spaces and Assembly Space Energy](https://doi.org/10.3390/math14162950) (2026), with the [December follow-up](https://doi.org/10.59973/ipil.482). What does insisting on individually optimal plans cost?
+5. Bieniawski et al., [General Assembly Spaces of Assembly Theory and Molecular Assembly Index](https://www.preprints.org/manuscript/202612.1568) (2026 preprint, v1). Which molecular drawings should a shared plan use?
 
 The [review of Zenil and colleagues’ critiques](ANALYSIS.md#what-the-zenil-critiques-establish) examines their arguments about compression, entropy and molecular data. The [experimental proposal](ANALYSIS.md#an-experiment-that-could-change-the-verdict) asks what evidence would change the assessment of Assembly Theory as a biosignature.
